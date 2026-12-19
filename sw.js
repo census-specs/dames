@@ -1,7 +1,7 @@
 /* Service worker de Dames Néon.
    Change le numéro de VERSION à chaque mise à jour des icônes ou du manifeste.
    La page index.html est toujours demandée en ligne d'abord, donc une nouvelle version du jeu arrive seule. */
-const VERSION='1';
+const VERSION='2';
 const CACHE='dames-neon-v'+VERSION;
 const SHELL=['./','index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png','icons/apple-touch-icon.png','icons/favicon.png','icons/icon.svg'];
 self.addEventListener('install',e=>{

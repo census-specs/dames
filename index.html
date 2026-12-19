@@ -1,8 +1,20 @@
 <!doctype html>
-<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}</style>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#060912">
+<meta name="description" content="Dames internationales 10x10, cyan contre ambre, avec pouvoirs, mode IA et musiques.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Dames Néon">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>html{touch-action:manipulation}body{margin:0}[hidden]{display:none!important}</style>
 <title>Dames Néon</title>
-<meta name="claude:search" content="Jeu de dames internationales 10x10 à deux sur le même téléphone, style cyberpunk cyan contre ambre. Prise majoritaire, dame volante, nulles officielles, animations, sons et vibrations.">
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&display=swap">
 <style>
 /* une colonne : titre, damier, grille d'actions, réglages */
@@ -129,6 +141,10 @@ button.slot.act em{color:#060912}
 .dp .ft .go:not(:disabled){border-color:var(--pc);color:var(--pc)}
 .dp .ft .go.rdy{background:var(--pc);color:#060912}
 .dp .ft button:disabled{opacity:.4}
+#musiques .set b{font-size:14px}
+#musiques .set small{display:block;margin-top:3px;font-size:12px;color:var(--mute);font-weight:500}
+#musiques .set button{flex:none}
+#musiques>button{padding:14px;font-size:14px}
 </style>
 <div id="bg" hidden><canvas id="bgf"></canvas><canvas id="bgn"></canvas></div>
 <section class="screen" id="home">
@@ -138,10 +154,10 @@ button.slot.act em{color:#060912}
 <div class="menu"><button id="resume" class="main" hidden>Reprendre la partie</button><button id="versus" class="main">Versus</button><button id="vsai">Contre l'IA</button><button id="torules">Règles</button><button id="toset">Paramètres</button></div>
 </section>
 <section class="screen" id="game" hidden>
-<div class="pl" id="pa"><div class="row"><b>Ambre</b><span class="info"></span></div><div class="row"><span class="count"></span><span class="note"></span></div><div class="row"><span class="energy" aria-label="Énergie"><i></i><i></i><i></i><i></i><i></i></span><button class="slot" data-pw="fw" aria-label="Firewall, coût 2"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 4 8 8 9 4-1 8-4 8-9V6z"/></svg><em>2</em></button><button class="slot" data-pw="emp" aria-label="EMP, coût 3"><svg viewBox="0 0 24 24"><path d="M13 2 5 13h6l-1 9 9-12h-6z"/></svg><em>3</em></button><button class="slot" data-pw="bar" aria-label="Barrière, coût 2"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4 12h16M10 6v6M15 12v6"/></svg><em>2</em></button><button class="slot" data-pw="tp" aria-label="Téléport, coût 3"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><em>3</em></button><button class="slot" data-pw="rb" aria-label="Reboot, coût 4, une fois par partie"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5"/></svg><em>4</em></button></div></div>
+<div class="pl" id="pa"><div class="row"><b>Ambre</b><span class="info"></span></div><div class="row"><span class="count"></span><span class="note"></span></div><div class="row"><span class="energy" aria-label="Énergie"><i></i><i></i><i></i><i></i></span><button class="slot" data-pw="fw" aria-label="Firewall, coût 2"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 4 8 8 9 4-1 8-4 8-9V6z"/></svg><em>2</em></button><button class="slot" data-pw="emp" aria-label="EMP, coût 2"><svg viewBox="0 0 24 24"><path d="M13 2 5 13h6l-1 9 9-12h-6z"/></svg><em>2</em></button><button class="slot" data-pw="bar" aria-label="Barrière, coût 3"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4 12h16M10 6v6M15 12v6"/></svg><em>3</em></button><button class="slot" data-pw="tp" aria-label="Téléport, coût 4"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><em>4</em></button><button class="slot" data-pw="rb" aria-label="Reboot, coût 4, une fois par partie"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5"/></svg><em>4</em></button></div></div>
 <div id="scene" class="fx"><div id="tilt"><div id="glow"></div><div id="slab"></div><div id="stage"><canvas id="c" aria-label="Damier 10 sur 10"></canvas></div></div></div>
 <button id="pausebtn" aria-label="Pause"><svg viewBox="0 0 14 14"><path d="M2 1h3v12H2zM9 1h3v12H9z"/></svg></button>
-<div class="pl" id="pc"><div class="row"><b>Cyan</b><span class="info"></span></div><div class="row"><span class="count"></span><span class="note"></span></div><div class="row"><span class="energy" aria-label="Énergie"><i></i><i></i><i></i><i></i><i></i></span><button class="slot" data-pw="fw" aria-label="Firewall, coût 2"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 4 8 8 9 4-1 8-4 8-9V6z"/></svg><em>2</em></button><button class="slot" data-pw="emp" aria-label="EMP, coût 3"><svg viewBox="0 0 24 24"><path d="M13 2 5 13h6l-1 9 9-12h-6z"/></svg><em>3</em></button><button class="slot" data-pw="bar" aria-label="Barrière, coût 2"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4 12h16M10 6v6M15 12v6"/></svg><em>2</em></button><button class="slot" data-pw="tp" aria-label="Téléport, coût 3"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><em>3</em></button><button class="slot" data-pw="rb" aria-label="Reboot, coût 4, une fois par partie"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5"/></svg><em>4</em></button></div></div>
+<div class="pl" id="pc"><div class="row"><b>Cyan</b><span class="info"></span></div><div class="row"><span class="count"></span><span class="note"></span></div><div class="row"><span class="energy" aria-label="Énergie"><i></i><i></i><i></i><i></i></span><button class="slot" data-pw="fw" aria-label="Firewall, coût 2"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 4 8 8 9 4-1 8-4 8-9V6z"/></svg><em>2</em></button><button class="slot" data-pw="emp" aria-label="EMP, coût 2"><svg viewBox="0 0 24 24"><path d="M13 2 5 13h6l-1 9 9-12h-6z"/></svg><em>2</em></button><button class="slot" data-pw="bar" aria-label="Barrière, coût 3"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4 12h16M10 6v6M15 12v6"/></svg><em>3</em></button><button class="slot" data-pw="tp" aria-label="Téléport, coût 4"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><em>4</em></button><button class="slot" data-pw="rb" aria-label="Reboot, coût 4, une fois par partie"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5"/></svg><em>4</em></button></div></div>
 <div class="veil" id="pause" hidden><div class="menu"><h2>Pause</h2><button id="cont" class="main">Reprendre</button><button id="undo">Annuler le coup</button><button id="new">Recommencer</button><button id="toset2">Paramètres</button><button id="quit">Menu principal</button></div></div>
 <div class="veil" id="end" hidden style="flex-direction:column"><div class="res top"><strong></strong><span></span></div><div class="row"><button id="again">Rejouer</button><button id="home2">Menu</button></div><div class="res"><strong></strong><span></span></div></div>
 </section>
@@ -156,10 +172,23 @@ button.slot.act em{color:#060912}
 <button class="back" id="back4">Retour</button>
 <div class="dp" id="dpc"><div class="hd"><h3>Cyan</h3><span class="cnt"></span></div><div class="list"></div><div class="ft"><button class="rand">Aléatoire</button><button class="go">Prêt</button></div></div>
 </section>
+<section class="screen" id="musiques" hidden>
+<h2>Musiques</h2>
+<p class="hint" id="musinfo"></p>
+<div class="set" id="mus-menu"><span><b>Thème du menu</b><small class="st">…</small></span><button class="imp" data-k="menu">Importer</button></div>
+<div class="set" id="mus-game"><span><b>Thème de jeu</b><small class="st">…</small></span><button class="imp" data-k="game">Importer</button></div>
+<button id="musdl" class="main" style="border-color:var(--cyan);color:var(--cyan)">Télécharger sur l’appareil</button>
+<button id="musrm">Supprimer de l’appareil</button>
+<input type="file" id="musfile" accept="audio/*" hidden>
+<button class="back" id="back5">Retour</button>
+</section>
 <section class="screen" id="settings" hidden>
 <h2>Paramètres</h2>
-<div class="set"><span>Son</span><button id="sound">Activé</button></div>
-<div class="set"><label for="vol">Volume</label><input id="vol" type="range" min="0" max="100" value="80"></div>
+<div class="set"><span>Effets sonores</span><button id="sound">Activé</button></div>
+<div class="set"><label for="vol">Volume des effets</label><input id="vol" type="range" min="0" max="100" value="80"></div>
+<div class="set"><span>Musique</span><button id="music">Activée</button></div>
+<div class="set"><label for="mvol">Volume de la musique</label><input id="mvol" type="range" min="0" max="100" value="60"></div>
+<div class="set"><span>Musiques sur l’appareil</span><button id="tomus">Gérer</button></div>
 <div class="set"><span>Vibrations</span><button id="vib">Activé</button></div>
 <div class="set"><span>Effets doux</span><button id="soft">Désactivé</button></div>
 <div class="set"><span>Disposition</span><button id="layout">Face à face</button></div>
@@ -167,11 +196,13 @@ button.slot.act em{color:#060912}
 <div class="set"><span>Capteur d'inclinaison</span><button id="gyro">Activé</button></div>
 <p class="hint" id="gyrohint"></p>
 <div class="set"><label for="force">Force du capteur</label><input id="force" type="range" min="0" max="100" value="60"></div>
+<div class="set" id="instrow"><span>Application</span><button id="install">Installer</button></div>
+<p class="hint" id="insthint"></p>
 <button class="back" id="back">Retour</button>
 </section>
 <section class="screen" id="rules" hidden>
 <h2>Règles</h2>
-<ul><li>Damier 10×10, 20 pions par joueur. Cyan commence.</li><li>Un pion avance d'une case en diagonale.</li><li>Il prend vers l'avant et vers l'arrière.</li><li>La prise est obligatoire, et il faut prendre le plus de pièces possible.</li><li>Un pion qui termine son coup sur la dernière rangée devient dame.</li><li>La dame se déplace et prend à longue distance.</li><li>Tu gagnes quand l'adversaire ne peut plus jouer.</li><li>Nulle : position répétée trois fois, 25 coups de dames sans prise, ou limite de finale atteinte.</li><li>Énergie (5 maximum) : +1 par pion pris, +1 pour une rafle, +2 pour une promotion.</li><li>Firewall (2) : un de tes pions est imprenable jusqu’à la fin du tour adverse.</li><li>EMP (3) : un pion adverse est gelé pendant son prochain tour.</li><li>Un seul pouvoir par tour, avant ton coup.</li><li>Surcharge : un pion qui prend 3 pièces en un coup devient invincible. Il peut échanger sa place avec un pion des 2 rangées devant lui, ou prendre à travers un pion qui bloque. Cela remplace ton coup et lève l’obligation de prise. Sans usage, elle expire après 3 tours.</li><li>Barrière (2) : une case libre est bloquée pendant 3 coups. Personne ne peut la traverser ni s’y poser.</li><li>Téléport (3) : un de tes pions saute sur une case libre, sauf ta rangée de promotion.</li><li>Reboot (4, une fois par partie) : un de tes pions pris revient sur ta ligne de fond.</li><li>Chasseur : un pion qui prend une dame est imprenable pendant 1 tour.</li><li>Éclaireur : un pion qui arrive à 2 rangées de la promotion peut avancer de 2 cases à son prochain tour.</li></ul>
+<ul><li>Damier 10×10, 20 pions par joueur. Cyan commence.</li><li>Un pion avance d'une case en diagonale.</li><li>Il prend vers l'avant et vers l'arrière.</li><li>La prise est obligatoire, et il faut prendre le plus de pièces possible.</li><li>Un pion qui termine son coup sur la dernière rangée devient dame.</li><li>La dame se déplace et prend à longue distance.</li><li>Tu gagnes quand l'adversaire ne peut plus jouer.</li><li>Nulle : position répétée trois fois, 25 coups de dames sans prise, ou limite de finale atteinte.</li><li>Énergie (4 maximum) : +1 si tu prends au moins une pièce dans ton tour, +1 de plus pour une rafle de 3 pièces ou plus, +2 pour une promotion.</li><li>Firewall (2) : un de tes pions est imprenable pendant les 2 prochains tours adverses. Un même pion ne peut pas être protégé deux fois de suite.</li><li>EMP (2) : un pion adverse est gelé pendant son prochain tour.</li><li>Utiliser un pouvoir remplace ton coup : le tour passe à l’adversaire.</li><li>Surcharge : un pion qui prend 3 pièces en un coup devient invincible. Il peut échanger sa place avec un pion des 2 rangées devant lui, ou prendre à travers un pion qui bloque. Cela remplace ton coup et lève l’obligation de prise. Sans usage, elle expire après 3 tours.</li><li>Barrière (3) : une case libre est bloquée pendant 3 coups. Personne ne peut la traverser ni s’y poser. Une seule active par joueur, jamais sur une rangée de promotion.</li><li>Téléport (4) : un de tes pions saute sur une case libre à 2 cases au plus. Un pion simple ne peut pas atterrir dans les 3 dernières rangées avant sa promotion. Le pion téléporté est gelé à ton tour suivant.</li><li>Reboot (4, une fois par partie) : un de tes pions pris revient sur ta ligne de fond.</li><li>Chasseur : un pion qui prend une dame est imprenable pendant 1 tour.</li><li>Éclaireur : un pion qui arrive à 2 rangées de la promotion peut avancer de 2 cases à son prochain tour.</li></ul>
 <button class="back" id="back2">Retour</button>
 </section>
 <div id="flash"></div>
@@ -181,7 +212,7 @@ button.slot.act em{color:#060912}
    fx : effets {t:'fw'|'emp'|'sur', sq, side (propriétaire de la pièce), exp (dernier coup où il agit)} */
 const DIRS=[[-1,-1],[-1,1],[1,-1],[1,1]];
 const inside=(r,c)=>r>=0&&r<10&&c>=0&&c<10;
-const COST={fw:2,emp:3,bar:2,tp:3,rb:4},MAXEN=5,promoRow=sd=>sd>0?0:9;
+const COST={fw:2,emp:2,bar:3,tp:4,rb:4},MAXEN=4,promoRow=sd=>sd>0?0:9;
 function startBoard(){const b=Array(100).fill(0);for(let r=0;r<10;r++)for(let c=0;c<10;c++)if((r+c)%2){if(r<4)b[r*10+c]=-1;if(r>5)b[r*10+c]=1;}return b;}
 function captures(b,from,prot){
   const piece=b[from],side=Math.sign(piece),king=Math.abs(piece)===2,out=[],path=[],caps=[];
@@ -261,32 +292,38 @@ function nextState(s,m,fast){
   if(caps&&m.caps.some(q=>Math.abs(s.b[q])===2)){fx=fx.filter(f=>!(f.t==='hun'&&f.sq===to));fx.push({t:'hun',sq:to,side:mover,exp:s.ply+1});}
   if(man&&!promoted&&m.kind!=='swap'&&(to/10|0)===promoRow(mover)+2*mover){fx=fx.filter(f=>!(f.t==='ecl'&&f.sq===to));fx.push({t:'ecl',sq:to,side:mover,exp:s.ply+2});}
   fx=fx.filter(f=>f.exp>=ply);
-  const en={...s.en};en[mover]=Math.min(MAXEN,(en[mover]||0)+caps+(caps>=2?1:0)+(promoted?2:0));
+  const en={...s.en};en[mover]=Math.min(MAXEN,(en[mover]||0)+(caps?1:0)+(caps>=3?1:0)+(promoted?2:0));
   const n={b,side:-mover,quiet:(caps||man)?0:s.quiet+1,end:0,seen:fast?s.seen:{...s.seen},ply,en,fx,pu:0,rb:s.rb||{'1':0,'-1':0}};
   if(endLimit(b))n.end=(endLimit(s.b)&&material(b)===material(s.b))?s.end+1:0;
   if(!fast){const k=sKey(n);n.seen[k]=(n.seen[k]||0)+1;}return n;
 }
 function passTurn(s){const ply=s.ply+1,n={...s,side:-s.side,ply,quiet:s.quiet+1,fx:s.fx.filter(f=>f.exp>=ply).map(f=>({...f})),pu:0,seen:{...s.seen}};const k=sKey(n);n.seen[k]=(n.seen[k]||0)+1;return n;}
 const dark=q=>((q/10|0)+q%10)%2===1,lost=(b,side)=>20-b.filter(v=>Math.sign(v)===side).length;
+const TP_RANGE=2;
 function powerTargets(s,pw,from){const side=s.side,out=[];
   if(s.pu||(s.en[side]||0)<COST[pw])return out;
   const prot=protSet(s),bars=new Set(s.fx.filter(f=>f.t==='bar'&&live(s,f)).map(f=>f.sq));
+  const myBar=s.fx.some(f=>f.t==='bar'&&f.side===side&&live(s,f));
   const rbOk=!(s.rb&&s.rb[side])&&lost(s.b,side)>0;
-  for(let q=0;q<100;q++){const v=s.b[q],own=Math.sign(v)===side,free=!v&&dark(q)&&!bars.has(q);
-    if(pw==='fw'&&v&&own&&!(prot&&prot.has(q)))out.push(q);
-    else if(pw==='emp'&&v&&!own&&!s.fx.some(f=>f.t==='emp'&&f.sq===q&&live(s,f)))out.push(q);
-    else if(pw==='bar'&&free){if(legalS(usePower(s,'bar',q)).length)out.push(q);}
-    else if(pw==='tp'){if(from==null?(v&&own):(free&&(q/10|0)!==promoRow(side)&&legalS(usePower(s,'tp',from,q)).length))out.push(q);}
-    else if(pw==='rb'&&rbOk&&free&&(q/10|0)===(side>0?9:0))out.push(q);}
+  const fr=from==null?0:from/10|0,fc=from==null?0:from%10,man=from!=null&&Math.abs(s.b[from])===1;
+  for(let q=0;q<100;q++){const v=s.b[q],own=Math.sign(v)===side,free=!v&&dark(q)&&!bars.has(q),r=q/10|0,c=q%10;
+    if(pw==='fw'){if(v&&own&&!(prot&&prot.has(q))&&!s.fx.some(f=>f.t==='fwcd'&&f.sq===q&&live(s,f))&&legalS(usePower(s,'fw',q)).length)out.push(q);}
+    else if(pw==='emp'){if(v&&!own&&!s.fx.some(f=>f.t==='emp'&&f.sq===q&&live(s,f)))out.push(q);}
+    else if(pw==='bar'){if(free&&!myBar&&r!==0&&r!==9&&legalS(usePower(s,'bar',q)).length)out.push(q);}
+    else if(pw==='tp'){
+      if(from==null){if(v&&own)out.push(q);}
+      else if(free&&Math.max(Math.abs(r-fr),Math.abs(c-fc))<=TP_RANGE&&!(man&&Math.abs(r-promoRow(side))<=2)&&legalS(usePower(s,'tp',from,q)).length)out.push(q);}
+    else if(pw==='rb'){if(rbOk&&free&&r===(side>0?9:0))out.push(q);}}
   return out;}
-function usePower(s,pw,sq,to){const side=s.side,n={...s,b:s.b.slice(),en:{...s.en},fx:s.fx.map(f=>({...f})),pu:1,rb:{...(s.rb||{'1':0,'-1':0})}};
+/* un pouvoir remplace le coup : le tour passe à l'adversaire */
+function usePower(s,pw,sq,to){const side=s.side,n={...s,b:s.b.slice(),en:{...s.en},fx:s.fx.map(f=>({...f})),pu:0,rb:{...(s.rb||{'1':0,'-1':0})}};
   n.en[side]-=COST[pw];
-  if(pw==='fw')n.fx.push({t:'fw',sq,side,exp:s.ply+1});
+  if(pw==='fw'){n.fx.push({t:'fw',sq,side,exp:s.ply+3});n.fx.push({t:'fwcd',sq,side,exp:s.ply+4});}
   else if(pw==='emp')n.fx.push({t:'emp',sq,side:-side,exp:s.ply+1});
   else if(pw==='bar')n.fx.push({t:'bar',sq,side,exp:s.ply+3});
-  else if(pw==='tp'){n.b[to]=n.b[sq];n.b[sq]=0;for(const f of n.fx)if(f.sq===sq&&f.t!=='bar')f.sq=to;}
+  else if(pw==='tp'){n.b[to]=n.b[sq];n.b[sq]=0;for(const f of n.fx)if(f.sq===sq&&f.t!=='bar')f.sq=to;n.fx.push({t:'emp',sq:to,side,exp:s.ply+2});}
   else if(pw==='rb'){n.b[sq]=side;n.rb[side]=1;}
-  return n;}
+  return passTurn(n);}
 function result(s){
   if(!legalS(s).length){
     const thawed=s.fx.some(f=>f.t==='emp'&&live(s,f)&&f.side===s.side)&&legalS({...s,fx:s.fx.filter(f=>f.t!=='emp')}).length>0;
@@ -349,12 +386,12 @@ function think(s,picks,level){
       else for(const q of shuf(powerTargets(s,pw)).slice(0,10))cands.push({pw,sq:q});
     }
   }
-  const out=(m,c)=>({...(c?{pw:c.pw,sq:c.sq,to:c.to}:{}),mv:{from:m.from,path:m.path,kind:m.kind}});
+  const out=(m,c)=>({...(c?{pw:c.pw,sq:c.sq,to:c.to}:{}),...(m?{mv:{from:m.from,path:m.path,kind:m.kind}}:{})});
   if(level==='facile'){
     const c=cands.length&&Math.random()<L.pw?cands[Math.random()*cands.length|0]:null;
-    const ps=c?usePower(s,c.pw,c.sq,c.to):s,ms=legalS(ps);if(!ms.length)return out(base[0]);
-    const r=rootScores(ps,me,1,null,true).map(x=>({...x,sc:x.sc+(Math.random()+Math.random()-1)*L.noise}));
-    r.sort((a,b)=>b.sc-a.sc);return out(r[0].m,c);
+    if(c&&legalS(usePower(s,c.pw,c.sq,c.to)).length)return out(null,c);
+    const r=rootScores(s,me,1,null,true).map(x=>({...x,sc:x.sc+(Math.random()+Math.random()-1)*L.noise}));
+    r.sort((a,b)=>b.sc-a.sc);return out(r[0].m,null);
   }
   if(!cands.length&&base.length===1)return out(base[0]);
   const baseQ=ab(s,1,-Infinity,Infinity,me,0,0);
@@ -368,7 +405,7 @@ function think(s,picks,level){
   for(let d=1;d<=L.d;d++){
     canTO=d>1;
     try{
-      const round=opts.map((o,i)=>{const r=rootScores(o.ps,me,d,orders[i],L.noise>0);orders[i]=r.slice().sort((a,b)=>b.sc-a.sc).map(x=>x.m);return {o,r};});
+      const round=opts.map((o,i)=>{if(o.c)return {o,r:[{m:null,sc:ab(o.ps,d-1,-Infinity,Infinity,me,0,1)}]};const r=rootScores(o.ps,me,d,orders[i],L.noise>0);orders[i]=r.slice().sort((a,b)=>b.sc-a.sc).map(x=>x.m);return {o,r};});
       last=round;
       let bs=-Infinity;for(const x of round)for(const y of x.r)if(y.sc>bs)bs=y.sc;
       if(bs>WIN-200)break;
@@ -378,7 +415,7 @@ function think(s,picks,level){
   let pick=null,pv=-Infinity;
   for(const x of last){const sc0=x.o.c?0:0;for(const y of x.r){
     let v=y.sc+(L.noise?(Math.random()+Math.random()-1)*L.noise:0);
-    if(!x.o.c){const k=sKey(nextState(x.o.ps,y.m));v-=40*((s.seen[k])||0);}
+    if(!x.o.c&&y.m){const k=sKey(nextState(x.o.ps,y.m));v-=40*((s.seen[k])||0);}
     if(v>pv){pv=v;pick={m:y.m,c:x.o.c};}}}
   return out(pick.m,pick.c);
 }
@@ -390,7 +427,7 @@ const CY='#27e0ff',AM='#ffb000',RED='#ff3b5c';
 let S=0,C=0,W=0,M=0,dpr=1,pieces=[],parts=[],rings=[],texts=[],tweens=[],bolts=[];
 let shake=0,flashA=0,scaleT=1,slowFor=0,zoom=1,zx=0,zy=0,dim=0,beam=null,glitch=0,clock=0,run=0;
 let soft=matchMedia('(prefers-reduced-motion: reduce)').matches,soundOn=true,vibOn=true,facing=false,screen='home';
-const cfg={sound:true,vib:true,soft:soft,layout:'face',vol:.8,fx3d:true,gyro:true,force:.6};
+const cfg={sound:true,vib:true,soft:soft,layout:'face',vol:.8,music:true,mvol:.6,fx3d:true,gyro:true,force:.6};
 try{Object.assign(cfg,JSON.parse(localStorage.getItem('dames-neon-cfg')))}catch(e){}
 soundOn=cfg.sound;vibOn=cfg.vib;soft=cfg.soft;
 
@@ -520,7 +557,7 @@ function hud(){
     $(id).classList.toggle('on',mine);$(id+' .row b').textContent=ai&&side===ai.side?'IA · '+LVN[ai.level]:(side>0?'Cyan':'Ambre');
     $(id+' .energy').querySelectorAll('i').forEach((c,i)=>c.classList.toggle('on',i<e));
     const sur=state.fx.find(f=>f.t==='sur'&&f.side===side&&f.exp>=state.ply);
-    $(id+' .note').textContent='Énergie '+e+'/5'+(sur?' · SURCHARGE '+turnsLeft(sur,side)+' t.':'')+(state.fx.some(f=>f.t==='ecl'&&f.side===side&&f.exp>=state.ply)?' · ÉCLAIREUR':'');
+    $(id+' .note').textContent='Énergie '+e+'/'+MAXEN+(sur?' · SURCHARGE '+turnsLeft(sur,side)+' t.':'')+(state.fx.some(f=>f.t==='ecl'&&f.side===side&&f.exp>=state.ply)?' · ÉCLAIREUR':'');
     for(const b of $(id).querySelectorAll('button.slot')){const pw=b.dataset.pw;b.hidden=!picks[side].includes(pw);b.classList.toggle('ok',mine&&!busy&&!state.pu&&!prefix.length&&powerTargets(state,pw).length>0);b.classList.toggle('used',pw==='rb'&&!!(state.rb&&state.rb[side]));b.classList.toggle('act',mine&&targeting===pw);}
   }
   if(flip!==($('#pa').compareDocumentPosition($('#pc'))===Node.DOCUMENT_POSITION_PRECEDING)){const a=$('#pa'),c=$('#pc');$('#scene').before(flip?c:a);$('#pausebtn').after(flip?a:c);}
@@ -653,7 +690,16 @@ async function doPower(pw,sq,to){
     await tween(.4,t=>dim=.4*(1-t));dim=0;
   }
   if(id!==run)return;
-  legal=legalS(state);busy=false;hud();
+  await endTurn(id);
+}
+async function endTurn(id){
+  over=result(state);
+  if(over){hud();if(over.winner)await victory(over.winner);else{say('NUL',S/2,S/2,'#fff',2);await wait(1);}showEnd();busy=false;hud();return;}
+  legal=legalS(state);hud();
+  await passIfStuck(id);if(id!==run)return;
+  if(over){hud();if(over.winner)await victory(over.winner);showEnd();busy=false;hud();return;}
+  if(flip!==wantFlip()){await wait(.35);flip=wantFlip();rebuild();}
+  busy=false;hud();
 }
 const wantFlip=()=>ai?ai.human<0:lay()==='pass'&&state.side<0;
 function tap(sq){
@@ -698,19 +744,19 @@ function marks(){
 }
 const VIO='#c07bff';
 const paused=()=>screen!=='game'||!$('#pause').hidden;
-const PAGES={accueil:'home',jeu:'game',parametres:'settings',regles:'rules',niveau:'niveau',choix:'draft'};
+const PAGES={accueil:'home',jeu:'game',parametres:'settings',regles:'rules',niveau:'niveau',choix:'draft',musiques:'musiques'};
 let back='accueil';
 const running=()=>stack.length>0&&!result(state);
 function route(){
   const h=location.hash.slice(1);let next=PAGES[h]||'home';if(next==='draft'&&!dr.ready)next='home';
-  if(next==='settings'&&screen!=='settings')back=screen==='game'?'jeu':'accueil';
+  if(next==='settings'&&screen!=='settings'&&screen!=='musiques')back=screen==='game'?'jeu':'accueil';
   screen=next;for(const id of Object.values(PAGES))$('#'+id).hidden=id!==screen;
   stage.style.transform='';flashEl.style.opacity=0;
   $('#resume').hidden=!running();disarm();
   if(screen==='game'){resize();if(!busy){flip=wantFlip();rebuild();}hud();setTimeout(maybeAI,300);}
   $('#bg').hidden=screen!=='game'||!cfg.fx3d;if(!$('#bg').hidden)drawBG();
   if(screen==='game'&&sens.ok){sens.bx=sens.x;sens.by=sens.y;}
-  scrollTo(0,0);
+  scrollTo(0,0);musicTick();if(screen==='musiques')paintMus();
 }
 const go=h=>{if(location.hash==='#'+h)route();else location.hash=h;};
 let armed=null;
@@ -729,9 +775,9 @@ $('#new').onclick=e=>confirmTap(e.currentTarget,'Confirmer ?',running(),fresh);
 $('#quit').onclick=()=>go('accueil');$('#home2').onclick=()=>go('accueil');$('#again').onclick=fresh;
 const persist=()=>{try{localStorage.setItem('dames-neon-cfg',JSON.stringify(cfg))}catch(e){}};
 function paint(){
-  for(const [id,k] of [['#sound','sound'],['#vib','vib'],['#soft','soft'],['#fx3d','fx3d'],['#gyro','gyro']]){$(id).setAttribute('aria-pressed',cfg[k]);$(id).textContent=cfg[k]?'Activé':'Désactivé';}
+  for(const [id,k] of [['#sound','sound'],['#music','music'],['#vib','vib'],['#soft','soft'],['#fx3d','fx3d'],['#gyro','gyro']]){$(id).setAttribute('aria-pressed',cfg[k]);$(id).textContent=cfg[k]?'Activé':'Désactivé';}
   $('#layout').textContent=cfg.layout==='face'?'Face à face':'Passer le tél.';$('#layout').setAttribute('aria-pressed',true);
-  $('#vol').value=Math.round(cfg.vol*100);$('#force').value=Math.round(cfg.force*100);
+  $('#vol').value=Math.round(cfg.vol*100);$('#mvol').value=Math.round(cfg.mvol*100);$('#force').value=Math.round(cfg.force*100);
   if(!navigator.vibrate){$('#vib').textContent='Indisponible';$('#vib').disabled=true;$('#vib').setAttribute('aria-pressed',false);}
 }
 $('#sound').onclick=()=>{cfg.sound=soundOn=!cfg.sound;persist();paint();tone(600,900,.1);};
@@ -785,10 +831,10 @@ document.querySelectorAll('button.slot[data-pw]').forEach(b=>b.onclick=()=>{
 /* ---------- choix des pouvoirs, mode IA ---------- */
 const LVN={facile:'Facile',moyen:'Moyen',difficile:'Difficile',expert:'Expert'};
 const POW=[
- {id:'fw',n:'Firewall',c:2,d:'Un de tes pions est imprenable jusqu’à la fin du tour adverse.',p:'<path d="M12 3 4 6v6c0 5 4 8 8 9 4-1 8-4 8-9V6z"/>'},
- {id:'emp',n:'EMP',c:3,d:'Un pion adverse est gelé pendant son prochain tour.',p:'<path d="M13 2 5 13h6l-1 9 9-12h-6z"/>'},
- {id:'bar',n:'Barrière',c:2,d:'Une case libre est bloquée pendant 3 coups.',p:'<path d="M4 6h16v12H4zM4 12h16M10 6v6M15 12v6"/>'},
- {id:'tp',n:'Téléport',c:3,d:'Un de tes pions saute sur une case libre.',p:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>'},
+ {id:'fw',n:'Firewall',c:2,d:'Un de tes pions est imprenable pendant 2 tours adverses.',p:'<path d="M12 3 4 6v6c0 5 4 8 8 9 4-1 8-4 8-9V6z"/>'},
+ {id:'emp',n:'EMP',c:2,d:'Un pion adverse est gelé pendant son prochain tour.',p:'<path d="M13 2 5 13h6l-1 9 9-12h-6z"/>'},
+ {id:'bar',n:'Barrière',c:3,d:'Une case libre est bloquée pendant 3 coups. Une seule active.',p:'<path d="M4 6h16v12H4zM4 12h16M10 6v6M15 12v6"/>'},
+ {id:'tp',n:'Téléport',c:4,d:'Un pion saute sur une case libre à 2 cases max, puis reste gelé 1 tour.',p:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>'},
  {id:'rb',n:'Reboot',c:4,d:'Un pion pris revient sur ta ligne de fond. Une fois par partie.',p:'<path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5"/>'}];
 let mode=null,dr={},aiPlay=1;
 const rand3=()=>POW.map(p=>p.id).sort(()=>Math.random()-.5).slice(0,3);
@@ -844,12 +890,112 @@ async function maybeAI(){
   while(id===run&&paused())await new Promise(r=>setTimeout(r,250));
   if(id!==run)return;
   aiBusy=false;busy=false;
-  if(!dec||!dec.mv)dec={mv:legalS(state)[0]};
-  if(dec.pw){await doPower(dec.pw,dec.sq,dec.to);if(id!==run)return;}
+  if(!dec||(!dec.mv&&!dec.pw))dec={mv:legalS(state)[0]};
+  if(dec.pw){await doPower(dec.pw,dec.sq,dec.to);if(id===run)maybeAI();return;}
   legal=legalS(state);
   const m=legal.find(x=>x.from===dec.mv.from&&(x.kind||'')===(dec.mv.kind||'')&&x.path.join()===dec.mv.path.join())||legal[0];
   if(!m)return;sel=m.from;prefix=[];await play(m.path);
 }
+
+/* ---------- musique : fichiers à placer à côté du jeu, dans le dossier musique/ ---------- */
+const MUSIC={menu:'musique/menu.mp3',game:'musique/jeu.mp3'};
+const mus={};let mctx=null,musStarted=false;
+function musTrack(k){
+  if(mus[k])return mus[k];
+  const a=new Audio();a.loop=true;a.preload='auto';a.src=musBlobUrl[k]||MUSIC[k];
+  const m=mus[k]={a,g:0,dead:false,gn:null};a.addEventListener('error',()=>{m.dead=true;});
+  if(/^https?:$/.test(location.protocol)&&(window.AudioContext||window.webkitAudioContext)){
+    try{mctx=mctx||new (window.AudioContext||window.webkitAudioContext)();m.gn=mctx.createGain();m.gn.gain.value=0;mctx.createMediaElementSource(a).connect(m.gn);m.gn.connect(mctx.destination);}catch(e){m.gn=null;}
+  }
+  return m;
+}
+function musicKick(){
+  if(!cfg.music)return;
+  musStarted=true;for(const k in MUSIC)musTrack(k);
+  if(mctx&&mctx.state==='suspended')mctx.resume().catch(()=>{});
+  musicTick();
+}
+const musicWant=()=>screen==='game'||((screen==='settings'||screen==='musiques')&&back==='jeu')?'game':'menu';
+function musicTick(){
+  if(!musStarted)return;
+  const want=cfg.music&&!document.hidden?musicWant():null;
+  const duck=screen==='game'&&(!$('#pause').hidden||over)?.4:1;
+  for(const k in mus){const m=mus[k],tgt=k===want?1:0;
+    m.g=document.hidden?0:m.g+Math.max(-.07,Math.min(.07,tgt-m.g));
+    const v=m.g*cfg.mvol*duck;
+    if(m.gn)m.gn.gain.value=v;else m.a.volume=Math.max(0,Math.min(1,v));
+    if(m.g>.005&&m.a.paused&&!m.dead)m.a.play().catch(()=>{});
+    if(m.g<=.005&&!m.a.paused)m.a.pause();}
+}
+setInterval(musicTick,80);
+for(const ev of ['pointerup','click','keydown','touchend'])addEventListener(ev,musicKick,{passive:true});
+document.addEventListener('visibilitychange',musicTick);
+$('#music').onclick=()=>{cfg.music=!cfg.music;persist();paint();if(cfg.music)musicKick();};
+$('#mvol').oninput=e=>{cfg.mvol=e.target.value/100;persist();musicKick();};
+
+/* ---------- musiques stockées sur l'appareil (Cache API) ---------- */
+const MCACHE='dames-musique-v1',musBlobUrl={};let musImportKey=null;
+const canCache=()=>typeof caches!=='undefined';
+async function refreshLocal(){
+  if(!canCache())return;
+  try{const c=await caches.open(MCACHE);
+    for(const k in MUSIC){if(musBlobUrl[k]){URL.revokeObjectURL(musBlobUrl[k]);delete musBlobUrl[k];}
+      const r=await c.match(MUSIC[k]);if(r)musBlobUrl[k]=URL.createObjectURL(await r.blob());}
+  }catch(e){}
+}
+async function musicReload(){
+  await refreshLocal();
+  for(const k in mus){const m=mus[k];m.a.pause();m.a.removeAttribute('src');m.a.load();delete mus[k];}
+  if(musStarted)musicKick();
+  paintMus();
+}
+const mo=n=>n===true?'':' · '+(n/1048576).toFixed(1).replace('.',',')+' Mo';
+async function trackInfo(k){
+  const i={cache:null,server:null};
+  if(canCache()){try{const r=await (await caches.open(MCACHE)).match(MUSIC[k]);if(r)i.cache=(await r.blob()).size;}catch(e){}}
+  try{const r=await fetch(MUSIC[k],{method:'HEAD',cache:'no-store'});i.server=r.ok?(+r.headers.get('content-length')||true):false;}catch(e){i.server=null;}
+  return i;
+}
+async function paintMus(){
+  $('#musinfo').textContent=canCache()?'Les musiques téléchargées restent sur ton appareil et fonctionnent sans connexion. Tu peux aussi importer tes propres fichiers.':'Le stockage sur l’appareil n’est disponible que depuis le lien en ligne du jeu (https), pas depuis un fichier local.';
+  for(const b of document.querySelectorAll('#musiques button'))if(b.id!=='back5')b.disabled=!canCache()&&b.id!=='';
+  for(const k in MUSIC){const st=$('#mus-'+k+' .st'),i=await trackInfo(k);
+    st.textContent=i.cache!=null?'Sur l’appareil'+mo(i.cache):i.server?'Disponible en ligne'+mo(i.server):i.server===false?'Absente du serveur (dossier musique)':'Hors connexion';}
+}
+async function musDownload(){
+  if(!canCache())return;const btn=$('#musdl');btn.disabled=true;
+  try{const c=await caches.open(MCACHE);
+    for(const k in MUSIC){const st=$('#mus-'+k+' .st');st.textContent='Téléchargement…';
+      try{const r=await fetch(MUSIC[k],{cache:'no-store'});if(!r.ok)throw new Error('404');
+        const len=+r.headers.get('content-length')||0,rd=r.body.getReader(),parts=[];let got=0;
+        for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;if(len)st.textContent='Téléchargement '+Math.round(got/len*100)+' %';}
+        const blob=new Blob(parts,{type:r.headers.get('content-type')||'audio/mpeg'});
+        await c.put(MUSIC[k],new Response(blob,{headers:{'Content-Type':blob.type,'Content-Length':String(blob.size)}}));
+      }catch(e){st.textContent='Échec : fichier introuvable ou connexion coupée';await new Promise(r=>setTimeout(r,1200));}}
+    try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
+  }catch(e){}
+  btn.disabled=false;await musicReload();
+}
+$('#musdl').onclick=musDownload;
+$('#musrm').onclick=async()=>{if(!canCache())return;try{const c=await caches.open(MCACHE);for(const k in MUSIC)await c.delete(MUSIC[k]);}catch(e){}await musicReload();};
+for(const b of document.querySelectorAll('#musiques .imp'))b.onclick=()=>{musImportKey=b.dataset.k;$('#musfile').click();};
+$('#musfile').onchange=async e=>{const f=e.target.files[0],k=musImportKey;e.target.value='';if(!f||!k||!canCache())return;
+  try{await (await caches.open(MCACHE)).put(MUSIC[k],new Response(f,{headers:{'Content-Type':f.type||'audio/mpeg','Content-Length':String(f.size)}}));}catch(err){}
+  await musicReload();};
+$('#tomus').onclick=()=>go('musiques');$('#back5').onclick=()=>go('parametres');
+refreshLocal();
+/* ---------- installation ---------- */
+let instEv=null;
+const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+function paintInstall(){const b=$('#install'),h=$('#insthint');
+  if(isStandalone()){b.textContent='Installée';b.disabled=true;h.textContent='';return;}
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);b.textContent='Installer';b.disabled=!instEv;
+  h.textContent=instEv?'Ajoute le jeu à ton écran d’accueil pour jouer en plein écran et hors connexion.':ios?'Sur iPhone : touche Partager dans Safari, puis « Sur l’écran d’accueil ».':'Menu du navigateur, puis « Installer l’application » (disponible depuis le lien en ligne).';}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;paintInstall();});
+addEventListener('appinstalled',()=>{instEv=null;paintInstall();});
+$('#install').onclick=async()=>{if(!instEv)return;instEv.prompt();try{await instEv.userChoice;}catch(e){}instEv=null;paintInstall();};
+paintInstall();
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 /* ---------- plateau 3D, capteur d'inclinaison, décor ---------- */
 const $tilt=$('#tilt'),$scene=$('#scene'),slabEl=$('#slab'),bgf=$('#bgf'),bgn=$('#bgn');
 for(let i=1;i<=9;i++){const d=document.createElement('i');d.style.transform=`translateZ(${-i*2}px)`;slabEl.appendChild(d);}
